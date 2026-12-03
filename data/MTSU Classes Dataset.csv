@@ -72,9 +72,32 @@ crn,subject,course_num,is_lab,course_name,days,start_time,end_time,building
 13070,MATH,1920,0,Calculus II,"Monday, Tuesday, Wednesday, Thursday",8:00 AM,8:55 AM,KOM
 10716,MATH,1920,0,Calculus II,"Monday, Wednesday",9:10 AM,10:05 AM,KOM
 10716,MATH,1920,0,Calculus II,"Tuesday,Thursday",9:40 AM,10:35 AM,KOM
-
-
-
+10230,MATH,2050,0.Probability and Statistics,"Monday, Wednesday",12:40 PM,2:05 PM,KOM
+10231,MATH,2050,0,Probability and Statistics,"Tuesday, Thursday",4:20 PM,5:45 PM,KOM
+10693,MATH,2050,0,Probability and Statistics,"Tuesday, Thursday",11:02 PM,12:45 PM,KOM
+11269,MATH,2050,0,Probability and Statistics,"Monday, Wednesday, Friday",10:20 AM,11:15 AM,KOM
+12960,CHEM,1110,0,General Chemistry I,"Tuesday, Thursday,"9:40 AM,11:05 AM,ACB
+10307,CHEM,1110,0,General Chemistry I,"Monday,Wednesday,Friday",9:10 AM, 10:05 AM,SCI
+10311,CHEM,1110,0,General Chemistry I,"Tuesday, Thursday,"9:40 AM,11:05 AM,ACB
+10971,CHEM,1110,0,General Chemistry I,"Monday,Wednesday",2:20 PM,3:45 PM,SCI
+11035,CHEM,1110,0,General Chemistry I,"Monday,Wednesday",4:10 PM, 5:35 PM,SCI
+12519,CHEM,1110,0,General Chemistry I,"Monday,Wednesday",2:20 PM,3:45 PM, SCI
+12520,CHEM,1110,0,General Chemistry I,"Tuesday, Thursday",1:00 PM, 2:25 PM,SCI
+11340,CHEM,1110,0,General Chemistry I,"Tuesday, Thursday",1:00 PM, 2:25 PM,SCI
+12535,CHEM,1110,0,General Chemistry I,"Monday,Wednesday,Friday",9:10 AM, 10:05 AM,SCI
+12536,CHEM,1110,0,General Chemistry I,"Monday,Wednesday,Friday",9:10 AM, 10:05 AM,SCI
+11339,CHEM,1110,0,General Chemistry I,"Wednesday",1:00 PM,2:55 PM,BLENDED
+11034,CHEM,1120,0,General Chemistry II,"Monday, Wednesday, Friday",10:20 AM, 11:15 AM,SCI
+12853,CHEM,1120,0,General Chemistry II,"Monday,Wednesday,Friday",10:20 AM,11:15 AM,SCI
+10397,CHEM,1120,0,General Chemistry II,"Tuesday, Thursday",11:20 AM,12:45 PM,SCI
+11025,CHEM,1120,0,General Chemistry II,"Monday, Wednesday, Friday",12:40 PM,1:35 PM,SCI
+10321,CHEM,1120,0,General Chemistry II,"Tuesday, Thursday",9:40 AM,11:05 AM,SCI
+11001,CHEM,1120,0,General Chemistry II,"Tuesday,Thursday",8:00 AM,9:25 AM,SCI
+11341,CHEM,1120,0,General Chemistry II,"Monday, Wednesday, Friday",11:30 AM,12:25 PM,SCI
+11999,CHEM,1120,0,General Chemistry II,"Tuesday, Thursday",1:00 PM,2:25 PM,WSP
+13582,CHEM,1120,0,General Chemistry II,"Tuesday, Thursday",9:40 AM,11:05 AM,SCI
+13583,CHEM,1120,0,General Chemistry II,"Tuesday, Thursday",9:40 AM,11:05 AM,SCI
+13584,CHEM,1120,0,General Chemistry II,"Monday, Wednesday, Friday",11:30 AM,12:25 PM,SCI
 
 
 
