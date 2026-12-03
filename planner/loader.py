@@ -38,6 +38,8 @@ def load_sections(path):
         reader = csv.DictReader(f)
         # for each row build a new dictionary for each with the nine keys crn,course_num etc. add it to a list and return 
         for row in reader:
+            # call helper function to strip spaces of both keys and vals
+            row = strip_dict(row)
             # new dictionary - changed course_num and is_lab into ints, days into a list split on the comma and space, used
             # the helper function for times and then keep the rest as text
             section = {"crn": row["crn"],
@@ -45,14 +47,32 @@ def load_sections(path):
                        "course_num":int(row["course_num"]),
                        "is_lab":int(row["is_lab"]),
                        "course_name":row["course_name"],
-                       "days":row["days"].split(", "),
+                       "days":strip_list(row["days"].split(",")),
                        "start_time":time_to_minutes(row["start_time"])
                        ,"end_time":time_to_minutes(row["end_time"]),
                        "building":row["building"]}
             # append to my list 
             cleaned_rows.append(section)
         return cleaned_rows
-        
+    
+# helper function to clean the dictionary in load_sections
+def strip_dict(d):
+    # empty dictionary
+    new = {}
+    for key, value in d.items():
+        new[key] = value.strip()
+    return new
+
+# helper function to clean the days in loader
+def strip_list(l):
+    new = []
+    for day in l:
+        day = day.strip()
+        new.append(day)
+    return new
+
+
+
 
 
 if __name__ == "__main__":
