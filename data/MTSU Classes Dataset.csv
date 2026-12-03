@@ -72,7 +72,7 @@ crn,subject,course_num,is_lab,course_name,days,start_time,end_time,building
 13070,MATH,1920,0,Calculus II,"Monday, Tuesday, Wednesday, Thursday",8:00 AM,8:55 AM,KOM
 10716,MATH,1920,0,Calculus II,"Monday, Wednesday",9:10 AM,10:05 AM,KOM
 10716,MATH,1920,0,Calculus II,"Tuesday,Thursday",9:40 AM,10:35 AM,KOM
-10230,MATH,2050,0.Probability and Statistics,"Monday, Wednesday",12:40 PM,2:05 PM,KOM
+10230,MATH,2050,0,Probability and Statistics,"Monday, Wednesday",12:40 PM,2:05 PM,KOM
 10231,MATH,2050,0,Probability and Statistics,"Tuesday, Thursday",4:20 PM,5:45 PM,KOM
 10693,MATH,2050,0,Probability and Statistics,"Tuesday, Thursday",11:02 PM,12:45 PM,KOM
 11269,MATH,2050,0,Probability and Statistics,"Monday, Wednesday, Friday",10:20 AM,11:15 AM,KOM
