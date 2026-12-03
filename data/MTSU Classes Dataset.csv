@@ -51,3 +51,33 @@ crn,subject,course_num,is_lab,course_name,days,start_time,end_time,building
 10752,CSCI,6620,0,Research Methods in Computer Science,"Monday, Wednesday",2:20 PM,3:45 PM,KOM
 16429,CSCI,6700,0,Selected Topics in Software Engineering: Quantum Software Engineering,"Monday, Wednesday",8:00 AM,9:25 AM,KOM
 12077,CSCI,7400,0,Cloud Computing for Data Analysis,"Tuesday, Thursday",2:40 PM,4:05 PM,KOM
+10219,MATH,1910,0,Calculus I,"Monday, Wednesday, Friday",9:10 AM,10:05 AM,KOM
+10219,MATH,1910,0,Calculus I,"Thursday",9:40 AM,10:35 AM,KOM
+12008,MATH,1910,0,Calculus I,"Monday, Wednesday",9:10 AM,10:05 AM,KOM
+12008,MATH,1910,0,Calculus I,"Tuesday, Thursday",9:40 AM,10:35 AM,KOM
+13676,MATH,1910,0,Calculus I,"Monday, Wednesday, Friday",1:50 PM,2:45 PM,KOM
+13676,MATH,1910,0,Calculus I,"Thursday",1:00 PM,1:55 PM,KOM
+13069,MATH,1910,0,Calculus I,"Monday, Wednesday, Friday",12:40 PM,1:35 PM,KOM
+13069,MATH,1910,0,Calculus I,"Tuesday",1:00 PM,1:55 PM,KOM
+10679,MATH,1910,0,Calculus I,"Monday, Wednesday, Friday",12:40 PM,1:35 PM,KOM
+10679,MATH,1910,0,Calculus I,"Tuesday",1:00 PM,1:55 PM,KOM
+11966,MATH,1910,0,Calculus I,"Monday, Wednesday, Friday",1:50 PM,2:45 PM,KOM
+11966,MATH,1910,0,Calculus I,"Tuesday",1:00 PM,1:55 PM,KOM
+10226,MATH,1920,0,Calculus II,"Monday, Wednesday, Friday",10:20 AM,11:15 AM,KOM
+10226,MATH,1920,0,Calculus II,"Tuesday",11:20 AM,12:15 PM,KOM
+10227,MATH,1920,0,Calculus II,"Monday, Wednesday, Friday",12:40 PM,1:35 PM,KOM
+10227,MATH,1920,0,Calculus II,"Thursday",1:00 PM,1:55 PM,KOM
+10228,MATH,1920,0,Calculus II,"Monday, Wednesday, Friday",11:30 AM,12:25 PM,KOM
+10228,MATH,1920,0,Calculus II,"Thursday",11:20 AM,12:15 PM,KOM
+13070,MATH,1920,0,Calculus II,"Monday, Tuesday, Wednesday, Thursday",8:00 AM,8:55 AM,KOM
+10716,MATH,1920,0,Calculus II,"Monday, Wednesday",9:10 AM,10:05 AM,KOM
+10716,MATH,1920,0,Calculus II,"Tuesday,Thursday",9:40 AM,10:35 AM,KOM
+
+
+
+
+
+
+
+
+
