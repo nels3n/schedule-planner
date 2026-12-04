@@ -98,46 +98,6 @@ crn,subject,course_num,is_lab,course_name,days,start_time,end_time,building
 13582,CHEM,1120,0,General Chemistry II,"Tuesday, Thursday",9:40 AM,11:05 AM,SCI
 13583,CHEM,1120,0,General Chemistry II,"Tuesday, Thursday",9:40 AM,11:05 AM,SCI
 13584,CHEM,1120,0,General Chemistry II,"Monday, Wednesday, Friday",11:30 AM,12:25 PM,SCI
-10540	ENGL	1010	0	Expository Writing	Monday, Wednesday	8:00 AM	9:25 AM	MOH
-10542	ENGL	1010	0	Expository Writing	monday, Wednesday	12:40 PM	2:05 PM	PH
-15327	ENGL	1010	0	Expository Writing	Tuesday, Thursday	2:40 PM	4:05 PM	PH
-10547	ENGL	1020	0	Research and Argumentative Writing	Monday, Wednesday, Friday	8:00 AM	8:55 AM	PH
-10553	ENGL	1020	0	Research and Argumentative Writing	Monday, Wednesday, Friday	10:20 AM	11:15 AM	PH
-10574	ENGL	1020	0	Research and Argumentative Writing	Monday, Wednesday	12:40 PM	2:05 PM	MOH
-10566	ENGL	1020	0	Research and Argumentative Writing	Monday, Wednesday	4:10 PM	5:35 PM	PH
-13934	ENGL	1050	0	Introduction to Technical and Professional Writing	Monday, Wednesday	8:00 AM	9:25 AM	PH
-15597	ENGL	1050	0	Introduction to Technical and Professional Writing	Tuesday, Thursday	11:20 AM	12:45 PM	PH
-15601	ENGL	1050	0	Introduction to Technical and Professional Writing	Tuesday, Thursday	2:40 PM	4:05 PM	PH
-13940	ENGL	1050	0	Introduction to Technical and Professional Writing	Monday, Wednesday	12:40 PM	2:05 PM	PH
-10897	ENGL	2020	0	Themes in Literature and Culture: The African American Experience in Literature	Monday, Wednesday	8:00 AM	9:25 AM	PH
-11021	ENGL	2020	0	Themes in Literature and Culture: Crime Fiction	Monday, Wednesday, Friday	9:10 AM	10:05 AM	PH
-12383	ENGL	2020	0	Themes in Literature and Culture: Science Fiction	Monday, Wednesday	12:40 PM	2:05 PM	PH
-12387	ENGL	2020	0	Themes in Literature and Culture: Gothic and Horror	Monday, Wednesday	2:20 PM	3:45 PM	PH
-12528	ENGL	2030	0	The Experience of Literature	Monday, Wednesday	9:40 AM	11:05 AM	PH
-10583	ENGL	2030	0	The Experience of Literature	Monday, Wednesday	12:40 PM	2:05 PM	PH
-10584	ENGL	2030	0	The Experience of Literature	Monday, Wednesday	2:20 PM	3:45 PM	PH
-11405	ENGL	2030	0	The Experience of Literature	Monday, Wednesday	4:10 PM	5:35 PM	BDA
-16265	JOUR	2720	0	Digital Media Practices	Tuesday, Thursday	11:20 AM	12:45 PM	BRAGG
-13459	JOUR	2720	0	Digital Media Practices	Monday, Wednesday, Friday	8:00 AM	8:55 AM	BRAGG
-14338	JOUR	2720	0	Digital Media Practices	Tuesday, Thursday	8:00 AM	9:25 AM	BRAGG
-11872	JOUR	1020	0	Introduction to Media and Entertainment	Monday, Wednesday, Friday	10:20 AM	11:15 AM	BRAGG
-11962	JOUR	1020	0	Introduction to Media and Entertainment	Tuesday, Thursday	9:40 AM	11:05 AM	BRAGG
-13966	JOUR	1020	0	Introduction to Media and Entertainment	Monday, Wednesday	12:40 PM	2:05 PM	BRAGG
-12118	HLTH	1530	0	Health and Wellness	Monday, Wednesday	11:30 AM	12:25 PM	MC
-15651	HLTH	1530	0	Health and Wellness	Wednesday	2:40 PM	4:30 PM	EHS
-15989	PRST	2000	0	Introduction to Interdisciplinary Studies	Tuesday, Thursday	9:40 AM	11:05 AM	RH
-13408	COMM	2100	0	Introduction to Human Communication	Monday, Wednesday	9:40 AM	11:05 AM	BAS
-13256	COMM	2100	0	Introduction to Human Communication	Monday, Wednesday	12:40 PM	2:05 PM	BAS
-16263	COMM	2100	0	Introduction to Human Communication	Monday, Wednesday, Friday	10:20 AM	11:15 AM	BDA
-15656	COMM	2200	0	Audience-Centered Communication	Monday, Wednesday	12:40 PM	2:05 PM	BAS
-10964	COMM	2200	0	Audience-Centered Communication	Monday, Wednesday, Friday	9:10 AM	10:05 AM	JH
-12073	COMM	2200	0	Audience-Centered Communication	Tuesday, Thursday	9:40 AM	11:05 AM	BAS
-10084	ASTR	1030	0	Exploring the Universe	Monday, Wednesday, Friday	11:30 AM	12:25 PM	DSB
-10085	ASTR	1030	0	Exploring the Universe	Tuesday, Thursday	11:20 AM	12:45 PM	COE
-10981	ASTR	1031	1	Observing the Universe	Monday	8:00 AM	9:55 AM	WPS
-10087	ASTR	1031	1	Observing the Universe	Tuesday	12:30 PM	2:25 PM	WPS
-11067	BIA	4010	0	Business Analytics and Visualization	Tuesday	11:20 AM	12:45 PM	BAS
-10082	INFS	4790	0	Database Design and Development	Monday, Wednesday	12:40 PM	2:05 PM	BAS
 
 
 
