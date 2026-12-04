@@ -52,7 +52,7 @@ crn,subject,course_num,is_lab,course_name,days,start_time,end_time,building
 16429,CSCI,6700,0,Selected Topics in Software Engineering: Quantum Software Engineering,"Monday, Wednesday",8:00 AM,9:25 AM,KOM
 12077,CSCI,7400,0,Cloud Computing for Data Analysis,"Tuesday, Thursday",2:40 PM,4:05 PM,KOM
 10540,ENGL,1010,0,Expository Writing,"Monday, Wednesday",8:00 AM,9:25 AM,MOH
-10542,ENGL,1010,0,Expository Writing,"monday, Wednesday",12:40 PM,2:05 PM,PH
+10542,ENGL,1010,0,Expository Writing,"Monday, Wednesday",12:40 PM,2:05 PM,PH
 15327,ENGL,1010,0,Expository Writing,"Tuesday, Thursday",2:40 PM,4:05 PM,PH
 10547,ENGL,1020,0,Research and Argumentative Writing,"Monday, Wednesday, Friday",8:00 AM,8:55 AM,PH
 10553,ENGL,1020,0,Research and Argumentative Writing,"Monday, Wednesday, Friday",10:20 AM,11:15 AM,PH
@@ -87,8 +87,8 @@ crn,subject,course_num,is_lab,course_name,days,start_time,end_time,building
 12073,COMM,2200,0,Audience-Centered Communication,"Tuesday, Thursday",9:40 AM,11:05 AM,BAS
 10084,ASTR,1030,0,Exploring the Universe,"Monday, Wednesday, Friday",11:30 AM,12:25 PM,DSB
 10085,ASTR,1030,0,Exploring the Universe,"Tuesday, Thursday",11:20 AM,12:45 PM,COE
-10981,ASTR,1031,1,Observing the Universe,Monday,8:00 AM,9:55 AM,WPS
-10087,ASTR,1031,1,Observing the Universe,Tuesday,12:30 PM,2:25 PM,WPS
+10981,ASTR,1031,1,Observing the Universe,Monday,8:00 AM,9:55 AM,WSP
+10087,ASTR,1031,1,Observing the Universe,Tuesday,12:30 PM,2:25 PM,WSP
 11067,BIA,4010,0,Business Analytics and Visualization,Tuesday,11:20 AM,12:45 PM,BAS
 10082,INFS,4790,0,Database Design and Development,"Monday, Wednesday",12:40 PM,2:05 PM,BAS
 10219,MATH,1910,0,Calculus I,"Monday, Wednesday, Friday",9:10 AM,10:05 AM,KOM
@@ -114,7 +114,7 @@ crn,subject,course_num,is_lab,course_name,days,start_time,end_time,building
 10716,MATH,1920,0,Calculus II,"Tuesday,Thursday",9:40 AM,10:35 AM,KOM
 10230,MATH,2050,0,Probability and Statistics,"Monday, Wednesday",12:40 PM,2:05 PM,KOM
 10231,MATH,2050,0,Probability and Statistics,"Tuesday, Thursday",4:20 PM,5:45 PM,KOM
-10693,MATH,2050,0,Probability and Statistics,"Tuesday, Thursday",11:02 PM,12:45 PM,KOM
+10693,MATH,2050,0,Probability and Statistics,"Tuesday, Thursday",11:20 PM,12:45 PM,KOM
 11269,MATH,2050,0,Probability and Statistics,"Monday, Wednesday, Friday",10:20 AM,11:15 AM,KOM
 12960,CHEM,1110,0,General Chemistry I,"Tuesday, Thursday",9:40 AM,11:05 AM,ACB
 10307,CHEM,1110,0,General Chemistry I,"Monday,Wednesday,Friday",9:10 AM, 10:05 AM,SCI
@@ -126,7 +126,7 @@ crn,subject,course_num,is_lab,course_name,days,start_time,end_time,building
 11340,CHEM,1110,0,General Chemistry I,"Tuesday, Thursday",1:00 PM, 2:25 PM,SCI
 12535,CHEM,1110,0,General Chemistry I,"Monday,Wednesday,Friday",9:10 AM, 10:05 AM,SCI
 12536,CHEM,1110,0,General Chemistry I,"Monday,Wednesday,Friday",9:10 AM, 10:05 AM,SCI
-11339,CHEM,1110,0,General Chemistry I,Wednesday,1:00 PM,2:55 PM,BLENDED
+11339,CHEM,1110,0,General Chemistry I,Wednesday,1:00 PM,2:55 PM,SCI
 11034,CHEM,1120,0,General Chemistry II,"Monday, Wednesday, Friday",10:20 AM, 11:15 AM,SCI
 12853,CHEM,1120,0,General Chemistry II,"Monday,Wednesday,Friday",10:20 AM,11:15 AM,SCI
 10397,CHEM,1120,0,General Chemistry II,"Tuesday, Thursday",11:20 AM,12:45 PM,SCI
