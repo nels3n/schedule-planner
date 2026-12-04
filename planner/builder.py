@@ -1,5 +1,8 @@
 from planner.loader import load_sections
+import itertools
+
 def group_by_crn(meetings):
+    """This function groups meetings by crn"""
     # empty dictionary
     groups = {}
     # for each meetings in crn is not in groups append 
@@ -12,12 +15,38 @@ def group_by_crn(meetings):
         groups[crn].append(meeting)
     return groups
 
+def sections_by_course(groups):
+    """This function will take the groups, loop over them and extract them using the course num and subject not crn"""
+    # empty dictionary
+    courses = {}
+    # loop thorugh the crns and meetings from groups
+    for crn,crn_meetings in groups.items():
+        # get the first meeting
+        first = crn_meetings[0]
+        # the key is the subject and number so ouput looks like "CSCI 1170"
+        course_key = f"{first['subject']} {first['course_num']}"
+        # if not in courses add the key to a empty list and append
+        if course_key not in courses:
+            courses[course_key] = []
+        courses[course_key].append(crn)
+    return courses
+
+
+
+
+
+
+
+
+
 if __name__ == "__main__":
     path = "data/MTSU Classes Dataset.csv"
     result = load_sections(path)
     groups = group_by_crn(result)
-    print(len(groups))
-    print(groups["10004"])
-
+    courses = sections_by_course(groups) 
+   # print(len(groups))
+    #print(groups["10004"])
+    print(courses["CSCI 1170"])
+    print(len(courses))
     
 
