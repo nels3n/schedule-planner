@@ -31,6 +31,21 @@ def sections_by_course(groups):
         courses[course_key].append(crn)
     return courses
 
+def generate_all_schedules(student_courses,courses):
+    """This function will make every possible combination of courses"""
+    # empty list of CRN lists
+    section_lists = []
+    for course in student_courses:
+        # courses crn list
+        section_lists.append(courses[course])
+        # unpack the courses
+    return list(itertools.product(*section_lists))
+
+    
+
+
+
+
 
 
 
@@ -48,5 +63,9 @@ if __name__ == "__main__":
     #print(groups["10004"])
     print(courses["CSCI 1170"])
     print(len(courses))
-    
+    # 3 lists of CRN lists 
+    student_courses = ["CSCI 1170", "MATH 1910", "ENGL 1010"]
+    schedules = generate_all_schedules(student_courses,courses)
+    print(len(schedules))
+    print(schedules[0]) 
 
