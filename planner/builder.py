@@ -41,10 +41,42 @@ def generate_all_schedules(student_courses,courses):
         # unpack the courses
     return list(itertools.product(*section_lists))
 
+def meetings_overlap(m1,m2):
+    """This function returns true if two meetings share a day and their times overlap"""
     
+    # if they share a day
+    shared_day = False
+    for day in m1["days"]:
+        if day in m2["days"]:
+            shared_day = True
 
+    if not shared_day:
+        return False
+    
+    # one meetings start compared to the others end and vice versa
+    if (m2["start_time"] < m1["end_time"]) and  (m1["start_time"] < m2["end_time"]):
+        return True
+    return False
+    
+def schedule_meetings(schedule,groups):
+    """ this functions schedules meetings """
+    # empty list 
+    new_schedule = []
+    for crn in schedule:
+        # varaible to hold tuple of the meeting crns
+        crn_meeting = groups[crn]
+        # crn_meeting is a tuple so extend instead of append
+        new_schedule.extend(crn_meeting)
+    return new_schedule
 
-
+def has_conflict(meetings):
+    """This function will return True if any two meetings in a schedule clash"""
+    for m1, m2 in itertools.combinations(meetings,2):
+        if meetings_overlap(m1,m2):
+            # found a clash
+            return True 
+        # no clashes
+    return False
 
 
 
@@ -68,4 +100,12 @@ if __name__ == "__main__":
     schedules = generate_all_schedules(student_courses,courses)
     print(len(schedules))
     print(schedules[0]) 
+    # Test for generate_all_schedules and schedule_meetings
+    first = schedules[0]
+    print(first)
+    meetings = schedule_meetings(first,groups)
+    print(len(meetings))
+    for m in meetings:
+        print(m["subject"],m["course_num"],m["days"],m["start_time"],m["end_time"])
+    print(has_conflict(schedule_meetings(schedules[0],groups)))
 
