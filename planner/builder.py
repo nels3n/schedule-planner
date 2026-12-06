@@ -1,9 +1,15 @@
-from planner.loader import load_sections
+from planner.loader import load_sections,load_buildings
 import itertools
+import math
+
 # cut off for hwhat early means "8:00 AM"
 EARLY_CUTOFF = 480
 # cut off for what gap means between classes as in breaks between class for students set at 30 minutes
 MIN_GAP = 30
+# for haversine fomrula in walk_minutes 
+EARTH_RADIUS = 6371000
+WALK_BUFFER = 1.3
+WALK_SPEED = 80 # meters per minute
 
 WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
 
@@ -130,6 +136,37 @@ def total_gaps(meetings):
     # for hours
     return total / 60
 
+def walk_minutes(code1,code2,buildings):
+    """This function will get both lat and lon from 2 buildings calculate with haversine formula
+    multiply by buffer for paths not straight and divide by 80 which is meters per minue walking to get minutes"""
+
+    # if code1 and code2 for building are same then 0 like - KOM and KOM or both/either not in buildings
+    if code1 == code2 or code1 not in buildings or code2 not in buildings:
+        return 0
+    # get both coords from buildings
+    get_coords1 = buildings[code1]
+    get_coords2 = buildings[code2]
+    # convert to radians for all 4 
+    # building 1
+    lat1 = math.radians(get_coords1["lat"])
+    lon1 = math.radians(get_coords1["lon"])
+    # building 2
+    lat2 = math.radians(get_coords2["lat"])
+    lon2 = math.radians(get_coords2["lon"])
+    # difference in latitudes
+    dlat = lat2 - lat1
+    # difference in longitudes
+    dlon = lon2 - lon1
+    # math for a (middle step doesnt mean anyhting yet)
+    a = math.sin(dlat/2) ** 2 + math.cos(lat1) * math.cos(lat2) * math.sin(dlon/2) ** 2
+    # Earth radius = 6371000 this math comes from the haversine formula to calculate walking distance in minutes
+    distance = 2 * EARTH_RADIUS * math.asin(math.sqrt(a))
+    # 1.3 = buffer for buildings that are not a straight line (corners, sidewalks, etc.) / 80 = walking speed in meters per minute of avg human
+    return distance * WALK_BUFFER / WALK_SPEED
+
+        
+
+
 
 
 
@@ -138,6 +175,7 @@ def total_gaps(meetings):
 
 
 if __name__ == "__main__":
+    buildings = load_buildings("data/buildings.json")
     path = "data/MTSU Classes Dataset.csv"
     result = load_sections(path)
     groups = group_by_crn(result)
@@ -171,4 +209,6 @@ mt = schedule_meetings(test, groups)
 print(has_early(mt), has_friday(mt))
 
 print(total_gaps(mt))
-
+print(walk_minutes("KOM", "KOM", buildings))
+print(walk_minutes("KOM", "REMOTE", buildings))
+print(walk_minutes("KOM", "SCI", buildings))
