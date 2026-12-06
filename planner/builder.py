@@ -1,5 +1,7 @@
 from planner.loader import load_sections
 import itertools
+# cut off for hwhat early means "8:00 AM"
+EARLY_CUTOFF = 480
 
 def group_by_crn(meetings):
     """This function groups meetings by crn"""
@@ -78,6 +80,30 @@ def has_conflict(meetings):
         # no clashes
     return False
 
+def valid_schedules(schedules,groups):
+    """This function will return a vlid list of schedules"""
+    valid = []
+    for s in schedules:
+        meetings = schedule_meetings(s,groups)
+        if has_conflict(meetings) == False:
+            valid.append(s)
+    return valid
+
+def has_friday(meetings):
+    """Returns 1 for meetings with a Friday"""
+    for meeting in meetings:
+        if "Friday" in meeting["days"]:
+            return 1
+    return 0
+
+
+def has_early(meetings):
+    """Returns 1 for early 8:00 AM meetings"""
+    for meeting in meetings:
+        if meeting["start_time"] <= EARLY_CUTOFF:
+            return 1
+    return 0
+
 
 
 
@@ -108,4 +134,14 @@ if __name__ == "__main__":
     for m in meetings:
         print(m["subject"],m["course_num"],m["days"],m["start_time"],m["end_time"])
     print(has_conflict(schedule_meetings(schedules[0],groups)))
+# test valid schedules
+    valid = valid_schedules(schedules, groups)
+    print(len(valid))
+    print(valid[:3])
+# test has_early and has_friday
+m0 = schedule_meetings(schedules[0], groups)
+print(has_early(m0), has_friday(m0))
+test = ('13437', '12008', '10542')
+mt = schedule_meetings(test, groups)
+print(has_early(mt), has_friday(mt))
 
