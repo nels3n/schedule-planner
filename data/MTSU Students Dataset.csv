@@ -1,6 +1,6 @@
-student_num,gaps,walk,early,friday,sleep,course1_subject,course1_num,course2_subject,course2_num,course3_subject,course3_num,course4_subject,course4_num,course5_subject,course5_num
-1,0,0,5,5,0,CSCI,1010,CSCI,1170,MATH,1910,ENGL,1010,ENGL,1050
-2,1,3,0,0,0,CSCI,3080,CSCI,3130,COMM,2100,ENGL,2020,NA,NA
-3,2,5,2,3,3,CSCI,3110,CSCI,3240,CHEM,1120,MATH,2050,MATH,1920
-4,0,4,5,5,2,BIA,4010,INFS,4790,ENGL,2020,CSCI,3240,NA,NA
-5,5,5,5,5,5,CSCI,2170,ASTR,1030,ASTR,1031,ENGL,2030,CSCI,3210
+student_num,gaps,walk,early,friday,sleep_lost,sleep_start,sleep_end,course1_subject,course1_num,course2_subject,course2_num,course3_subject,course3_num,course4_subject,course4_num,course5_subject,course5_num
+1,0,0,5,5,0,12:00 AM,8:00 AM,CSCI,1010,CSCI,1170,MATH,1910,ENGL,1010,ENGL,1050
+2,1,3,0,0,0,1:00 AM,9:00 AM,CSCI,3080,CSCI,3130,COMM,2100,ENGL,2020,NA,NA
+3,2,5,2,3,3,12:00 AM,7:00 AM,CSCI,3110,CSCI,2170,CHEM,1120,MATH,2050,MATH,1920
+4,0,4,5,5,2,2:00 AM,10:00 AM,BIA,4010,INFS,4790,ENGL,2020,CSCI,2170,NA,NA
+5,5,5,5,5,5,12:00 AM,8:00 AM,CSCI,2170,ASTR,1030,ASTR,1031,ENGL,2030,CSCI,3210
