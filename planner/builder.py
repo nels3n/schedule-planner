@@ -164,6 +164,48 @@ def walk_minutes(code1,code2,buildings):
     # 1.3 = buffer for buildings that are not a straight line (corners, sidewalks, etc.) / 80 = walking speed in meters per minute of avg human
     return distance * WALK_BUFFER / WALK_SPEED
 
+def total_walk(meetings, buildings):
+    """This function returns the total time it takes to walk between two classes buildings"""
+    total = 0
+    for day in WEEKDAYS:
+        # variable for collecting meetings on specific days
+        day_meetings = []
+        # go through meetings every day of the week
+        for meeting in meetings:
+            if day in meeting["days"]:
+                day_meetings.append(meeting)
+        # sort by start_time
+        day_meetings = sorted(day_meetings, key=lambda t:t["start_time"])
+        # compare meetings from length of day meetings total -1
+        for i in range(len(day_meetings) - 1):
+            # gap is difference in meetings
+            gap = day_meetings[i + 1]["start_time"] - day_meetings[i]["end_time"]
+            # if larger than the 30 minute minimum gap
+            if gap <= MIN_GAP:
+                time = walk_minutes(day_meetings[i + 1]["building"],day_meetings[i]["building"],buildings)
+                # add gap
+                total += time
+            else:
+                continue
+    # for minutes
+    return total
+
+def sleep_lost(meetings, sleep_start, sleep_end):
+    """This function will return the hours per week that classes overlap the student's sleep window"""
+    total = 0
+    # loop over meetings
+    for meeting in meetings:
+       # ends minus starts, with the max being 0 so negative 
+       overlap = max(0,min(meeting["end_time"],sleep_end) - max(meeting["start_time"],sleep_start))
+       result = overlap * len(meeting["days"])
+       total += result
+       # for hours
+    return total/60 
+
+
+
+
+
         
 
 
@@ -208,7 +250,18 @@ test = ('13437', '12008', '10542')
 mt = schedule_meetings(test, groups)
 print(has_early(mt), has_friday(mt))
 
-print(total_gaps(mt))
-print(walk_minutes("KOM", "KOM", buildings))
-print(walk_minutes("KOM", "REMOTE", buildings))
-print(walk_minutes("KOM", "SCI", buildings))
+# print(total_gaps(mt))
+# print(walk_minutes("KOM", "KOM", buildings))
+# print(walk_minutes("KOM", "REMOTE", buildings))
+
+test_walk = [
+    {"days": ["Monday"], "start_time": 550, "end_time": 605, "building": "KOM"},   # 9:10–10:05
+    {"days": ["Monday"], "start_time": 620, "end_time": 675, "building": "SCI"},   # 10:20–11:15
+    {"days": ["Monday"], "start_time": 840, "end_time": 900, "building": "KOM"},   # 2:00–3:00
+]
+print(total_walk(test_walk, buildings))
+
+test_sleep = [{"days": ["Monday", "Wednesday", "Friday"], "start_time": 420, "end_time": 480}]
+print(sleep_lost(test_sleep, 0, 480))
+
+
