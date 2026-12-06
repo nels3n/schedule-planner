@@ -1,0 +1,8 @@
+student_num,days,start_time,end_time
+1,"Monday, Wednesday",2:00 PM,8:00 PM
+1,Saturday,9:00 AM,5:00 PM
+2,"Monday, Wednesday",3:00 PM,9:00 PM
+2,Friday,12:00 PM,8:00 PM
+3,"Monday, Wednesday, Friday",4:00 PM,9:00 PM
+4,"Monday, Wednesday",3:00 PM,9:00 PM
+5,"Tuesday, Thursday",12:00 PM,6:00 PM
