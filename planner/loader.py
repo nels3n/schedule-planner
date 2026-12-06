@@ -1,4 +1,5 @@
 import csv
+import json
 
 
 def time_to_minutes(time_string):
@@ -24,6 +25,22 @@ def time_to_minutes(time_string):
     # total = hours * 60 + minutes
     total = hours * 60 + minutes
     return total
+
+# helper function to clean the dictionary in load_sections
+def strip_dict(d):
+    # empty dictionary
+    new = {}
+    for key, value in d.items():
+        new[key] = value.strip()
+    return new
+
+# helper function to clean the days in loader
+def strip_list(l):
+    new = []
+    for day in l:
+        day = day.strip()
+        new.append(day)
+    return new
 
 def load_sections(path):
     """
@@ -55,21 +72,13 @@ def load_sections(path):
             cleaned_rows.append(section)
         return cleaned_rows
     
-# helper function to clean the dictionary in load_sections
-def strip_dict(d):
-    # empty dictionary
-    new = {}
-    for key, value in d.items():
-        new[key] = value.strip()
-    return new
-
-# helper function to clean the days in loader
-def strip_list(l):
-    new = []
-    for day in l:
-        day = day.strip()
-        new.append(day)
-    return new
+def load_buildings(path):
+    """load the buildings.json file"""
+    with open(path) as f:
+        # turns the file into a dict
+        data = json.load(f)
+    return data
+    
 
 
 
@@ -99,6 +108,8 @@ if __name__ == "__main__":
     #  'start_time': 880,
     #  'end_time': 965,
     #  'building': 'KOM'}
-
+    path2 = "data/buildings.json"
+    build = load_buildings(path2)
+    print(build["KOM"])
 
     
