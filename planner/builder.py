@@ -2,6 +2,10 @@ from planner.loader import load_sections
 import itertools
 # cut off for hwhat early means "8:00 AM"
 EARLY_CUTOFF = 480
+# cut off for what gap means between classes as in breaks between class for students set at 30 minutes
+MIN_GAP = 30
+
+WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
 
 def group_by_crn(meetings):
     """This function groups meetings by crn"""
@@ -96,7 +100,6 @@ def has_friday(meetings):
             return 1
     return 0
 
-
 def has_early(meetings):
     """Returns 1 for early 8:00 AM meetings"""
     for meeting in meetings:
@@ -104,6 +107,28 @@ def has_early(meetings):
             return 1
     return 0
 
+def total_gaps(meetings):
+    """This function returns the total amount of gaps for a week given the schedule"""
+    total = 0
+    for day in WEEKDAYS:
+        # variable for collecting meetings on specific days
+        day_meetings = []
+        # go through meetings every day of the week
+        for meeting in meetings:
+            if day in meeting["days"]:
+                day_meetings.append(meeting)
+        # sort by start_time
+        day_meetings = sorted(day_meetings, key=lambda t:t["start_time"])
+        # compare meetings from length of day meetings total -1
+        for i in range(len(day_meetings) - 1):
+            # gap is difference in meetings
+            gap = day_meetings[i + 1]["start_time"] - day_meetings[i]["end_time"]
+            # if larger than the 30 minute minimum gap
+            if gap > MIN_GAP:
+                # add gap
+                total += gap
+    # for hours
+    return total / 60
 
 
 
@@ -144,4 +169,6 @@ print(has_early(m0), has_friday(m0))
 test = ('13437', '12008', '10542')
 mt = schedule_meetings(test, groups)
 print(has_early(mt), has_friday(mt))
+
+print(total_gaps(mt))
 
