@@ -202,6 +202,16 @@ def sleep_lost(meetings, sleep_start, sleep_end):
        # for hours
     return total/60 
 
+def schedule_features(meetings,buildings,sleep_start,sleep_end):
+    features = {"gaps": total_gaps(meetings),
+                "walk": total_walk(meetings,buildings),
+                "early": has_early(meetings),
+                "friday": has_friday(meetings),
+                "sleep_lost": sleep_lost(meetings,sleep_start,sleep_end)}
+    return features
+
+
+
 
 
 
@@ -264,4 +274,4 @@ print(total_walk(test_walk, buildings))
 test_sleep = [{"days": ["Monday", "Wednesday", "Friday"], "start_time": 420, "end_time": 480}]
 print(sleep_lost(test_sleep, 0, 480))
 
-
+print(schedule_features(mt,buildings, 0 , 480))
