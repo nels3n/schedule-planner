@@ -1,133 +1,94 @@
-import csv
-import json
-from builder import meetings_overlap
+from planner.loader import load_sections,load_buildings
+import itertools
+import math
 
+# cut off for hwhat early means "8:00 AM"
+EARLY_CUTOFF = 480
+# cut off for what gap means between classes as in breaks between class for students set at 30 minutes
+MIN_GAP = 30
+# for haversine fomrula in walk_minutes 
+EARTH_RADIUS = 6371000
+WALK_BUFFER = 1.3
+WALK_SPEED = 80 # meters per minute
 
-def time_to_minutes(time_string):
-    """
-    This function is a helper function that will take a string like "9:40 AM" and convert it to minutes
-    so the expected return is 580, this way it is easier to compare conflicting class times as one number 
-    """
-    # save and split on the space between 9:40 " " AM
-    parts = time_string.split(" ")
-    # AM / PM
-    day_period = parts[1]
-    # split on : for "9 40" to have hours and minutes separated
-    time_parts = parts[0].split(":")
-    # rename variables and turn into ints
-    hours = int(time_parts[0])
-    minutes = int(time_parts[1])
-    # if PM add 12 hours as long as 12 is not in the hour slot
-    if day_period == "PM" and hours != 12:
-        hours += 12
-    # edge case for 12 AM expected result is 0
-    if day_period == "AM" and hours == 12:
-        hours = 0
-    # total = hours * 60 + minutes
-    total = hours * 60 + minutes
-    return total
+WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
 
-# helper function to clean the dictionary in load_sections
-def strip_dict(d):
+def group_by_crn(meetings):
+    """This function groups meetings by crn"""
     # empty dictionary
-    new = {}
-    for key, value in d.items():
-        new[key] = value.strip()
-    return new
+    groups = {}
+    # for each meetings in crn is not in groups append 
+    for meeting in meetings:
+        crn = meeting["crn"]
+        if crn not in groups:
+            # every crn starts an empty list with meetings ready to be added
+            groups[crn] = []
+            # append correlating meeting
+        groups[crn].append(meeting)
+    return groups
 
-# helper function to clean the days in loader
-def strip_list(l):
-    new = []
-    for day in l:
-        day = day.strip()
-        new.append(day)
-    return new
+def sections_by_course(groups):
+    """This function will take the groups, loop over them and extract them using the course num and subject not crn"""
+    # empty dictionary
+    courses = {}
+    # loop thorugh the crns and meetings from groups
+    for crn,crn_meetings in groups.items():
+        # get the first meeting
+        first = crn_meetings[0]
+        # the key is the subject and number so ouput looks like "CSCI 1170"
+        course_key = f"{first['subject']} {first['course_num']}"
+        # if not in courses add the key to a empty list and append
+        if course_key not in courses:
+            courses[course_key] = []
+        courses[course_key].append(crn)
+    return courses
 
-def load_sections(path):
-    """
-    This function is going to open the CSV file with csv.DictReader, it will clean each row
-    split each into their own dictionary then appended all returned into a cleaned list of rows
-    """
-    # open the exported excel file
-    with open(path, encoding="utf-8-sig") as f:
-        # empty list to hold the cleaned rows
-        cleaned_rows = []
-        # variable to read through the excel sheet 
-        reader = csv.DictReader(f)
-        # for each row build a new dictionary for each with the nine keys crn,course_num etc. add it to a list and return 
-        for row in reader:
-            # call helper function to strip spaces of both keys and vals
-            row = strip_dict(row)
-            # new dictionary - changed course_num and is_lab into ints, days into a list split on the comma and space, used
-            # the helper function for times and then keep the rest as text
-            section = {"crn": row["crn"],
-                       "subject":row["subject"],
-                       "course_num":int(row["course_num"]),
-                       "is_lab":int(row["is_lab"]),
-                       "course_name":row["course_name"],
-                       "days":strip_list(row["days"].split(",")),
-                       "start_time":time_to_minutes(row["start_time"])
-                       ,"end_time":time_to_minutes(row["end_time"]),
-                       "building":row["building"]}
-            # append to my list 
-            cleaned_rows.append(section)
-        return cleaned_rows
+def generate_all_schedules(student_courses,courses):
+    """This function will make every possible combination of courses"""
+    # empty list of CRN lists
+    section_lists = []
+    for course in student_courses:
+        # courses crn list
+        section_lists.append(courses[course])
+        # unpack the courses
+    return list(itertools.product(*section_lists))
+
+def meetings_overlap(m1,m2):
+    """This function returns true if two meetings share a day and their times overlap"""
     
-def load_buildings(path):
-    """load the buildings.json file"""
-    with open(path) as f:
-        # turns the file into a dict
-        data = json.load(f)
-    return data
+    # if they share a day
+    shared_day = False
+    for day in m1["days"]:
+        if day in m2["days"]:
+            shared_day = True
 
-def load_students(path):
-    """This function will load the students file """
-    # empty dictionary that will store the students dict
-    students = {}
-    with open(path, encoding="utf-8-sig") as f:
-        reader = csv.DictReader(f)
-        # loop over rows/clean and build new clean dict
-        for row in reader:
-            # build a list fot the courses
-            courses = []
-            for n in range(1,6):
-                subject = row[f"course{n}_subject"]
-                num = row[f"course{n}_num"]
-                if subject == "NA":
-                    continue
-                courses.append(f"{subject} {num}")
+    if not shared_day:
+        return False
+    
+    # one meetings start compared to the others end and vice versa
+    if (m2["start_time"] < m1["end_time"]) and  (m1["start_time"] < m2["end_time"]):
+        return True
+    return False
+    
+def schedule_meetings(schedule,groups):
+    """ this functions schedules meetings """
+    # empty list 
+    new_schedule = []
+    for crn in schedule:
+        # varaible to hold tuple of the meeting crns
+        crn_meeting = groups[crn]
+        # crn_meeting is a tuple so extend instead of append
+        new_schedule.extend(crn_meeting)
+    return new_schedule
 
-            # clean the rows
-            row = strip_dict(row)
-            students[row["student_num"]] = { 
-                       "weights": {"gaps": float(row["gaps"]),
-                                "walk": float(row["walk"]),
-                                "early": float(row["early"]),
-                                "friday": float(row["friday"]),
-                                "sleep_lost": float(row["sleep_lost"])},
-                       "sleep_start": time_to_minutes(row["sleep_start"]),
-                       "sleep_end": time_to_minutes(row["sleep_end"]),
-                       "courses": courses
-                       }
-    return students
-
-def load_shifts(path):
-    """This function will load the students work shifts"""
-    shifts = {}
-    with open(path, encoding="utf-8-sig") as f:
-        reader = csv.DictReader(f)
-        for row in reader:
-            row = strip_dict(row)
-            shift = {
-            "days":strip_list(row["days"].split(",")),
-            "start_time": time_to_minutes(row["start_time"]),
-            "end_time": time_to_minutes(row["end_time"])
-            }
-            student = row["student_num"]
-            if student not in shifts:
-                shifts[student] = []
-            shifts[student].append(shift)
-    return shifts
+def has_conflict(meetings):
+    """This function will return True if any two meetings in a schedule clash"""
+    for m1, m2 in itertools.combinations(meetings,2):
+        if meetings_overlap(m1,m2):
+            # found a clash
+            return True 
+        # no clashes
+    return False
 
 def conflict_with_work(meetings, shifts):
     """This function will loop through meetings and shifts and if they overlap return True else False"""
@@ -137,6 +98,125 @@ def conflict_with_work(meetings, shifts):
                 return True
     return False
 
+def valid_schedules(schedules,groups,shifts):
+    """This function will return a vlaid list of schedules"""
+    valid = []
+    for s in schedules:
+        meetings = schedule_meetings(s,groups)
+        if has_conflict(meetings) == False and conflict_with_work(meetings,shifts) == False:
+            valid.append(s)
+    return valid
+
+def has_friday(meetings):
+    """Returns 1 for meetings with a Friday"""
+    for meeting in meetings:
+        if "Friday" in meeting["days"]:
+            return 1
+    return 0
+
+def has_early(meetings):
+    """Returns 1 for early 8:00 AM meetings"""
+    for meeting in meetings:
+        if meeting["start_time"] <= EARLY_CUTOFF:
+            return 1
+    return 0
+
+def total_gaps(meetings):
+    """This function returns the total amount of gaps for a week given the schedule"""
+    total = 0
+    for day in WEEKDAYS:
+        # variable for collecting meetings on specific days
+        day_meetings = []
+        # go through meetings every day of the week
+        for meeting in meetings:
+            if day in meeting["days"]:
+                day_meetings.append(meeting)
+        # sort by start_time
+        day_meetings = sorted(day_meetings, key=lambda t:t["start_time"])
+        # compare meetings from length of day meetings total -1
+        for i in range(len(day_meetings) - 1):
+            # gap is difference in meetings
+            gap = day_meetings[i + 1]["start_time"] - day_meetings[i]["end_time"]
+            # if larger than the 30 minute minimum gap
+            if gap > MIN_GAP:
+                # add gap
+                total += gap
+    # for hours
+    return total / 60
+
+def walk_minutes(code1,code2,buildings):
+    """This function will get both lat and lon from 2 buildings calculate with haversine formula
+    multiply by buffer for paths not straight and divide by 80 which is meters per minue walking to get minutes"""
+
+    # if code1 and code2 for building are same then 0 like - KOM and KOM or both/either not in buildings
+    if code1 == code2 or code1 not in buildings or code2 not in buildings:
+        return 0
+    # get both coords from buildings
+    get_coords1 = buildings[code1]
+    get_coords2 = buildings[code2]
+    # convert to radians for all 4 
+    # building 1
+    lat1 = math.radians(get_coords1["lat"])
+    lon1 = math.radians(get_coords1["lon"])
+    # building 2
+    lat2 = math.radians(get_coords2["lat"])
+    lon2 = math.radians(get_coords2["lon"])
+    # difference in latitudes
+    dlat = lat2 - lat1
+    # difference in longitudes
+    dlon = lon2 - lon1
+    # math for a (middle step doesnt mean anyhting yet)
+    a = math.sin(dlat/2) ** 2 + math.cos(lat1) * math.cos(lat2) * math.sin(dlon/2) ** 2
+    # Earth radius = 6371000 this math comes from the haversine formula to calculate walking distance in minutes
+    distance = 2 * EARTH_RADIUS * math.asin(math.sqrt(a))
+    # 1.3 = buffer for buildings that are not a straight line (corners, sidewalks, etc.) / 80 = walking speed in meters per minute of avg human
+    return distance * WALK_BUFFER / WALK_SPEED
+
+def total_walk(meetings, buildings):
+    """This function returns the total time it takes to walk between two classes buildings"""
+    total = 0
+    for day in WEEKDAYS:
+        # variable for collecting meetings on specific days
+        day_meetings = []
+        # go through meetings every day of the week
+        for meeting in meetings:
+            if day in meeting["days"]:
+                day_meetings.append(meeting)
+        # sort by start_time
+        day_meetings = sorted(day_meetings, key=lambda t:t["start_time"])
+        # compare meetings from length of day meetings total -1
+        for i in range(len(day_meetings) - 1):
+            # gap is difference in meetings
+            gap = day_meetings[i + 1]["start_time"] - day_meetings[i]["end_time"]
+            # if larger than the 30 minute minimum gap
+            if gap <= MIN_GAP:
+                time = walk_minutes(day_meetings[i + 1]["building"],day_meetings[i]["building"],buildings)
+                # add gap
+                total += time
+            else:
+                continue
+    # for minutes
+    return total
+
+def sleep_lost(meetings, sleep_start, sleep_end):
+    """This function will return the hours per week that classes overlap the student's sleep window"""
+    total = 0
+    # loop over meetings
+    for meeting in meetings:
+       # ends minus starts, with the max being 0 so negative 
+       overlap = max(0,min(meeting["end_time"],sleep_end) - max(meeting["start_time"],sleep_start))
+       result = overlap * len(meeting["days"])
+       total += result
+       # for hours
+    return total/60 
+
+def schedule_features(meetings,buildings,sleep_start,sleep_end):
+    features = {"gaps": total_gaps(meetings),
+                "walk": total_walk(meetings,buildings),
+                "early": has_early(meetings),
+                "friday": has_friday(meetings),
+                "sleep_lost": sleep_lost(meetings,sleep_start,sleep_end)}
+    return features
 
 
 
@@ -144,40 +224,43 @@ def conflict_with_work(meetings, shifts):
 
 
 
+        
 
-    
+
+
+
 
 
 
 
 
 if __name__ == "__main__":
+    from planner.loader import load_sections, load_buildings, load_students, load_shifts
 
+    # load all the data
+    sections = load_sections("data/MTSU Classes Dataset.csv")
+    buildings = load_buildings("data/buildings.json")
     students = load_students("data/MTSU Students Dataset.csv")
-    clock = "8:00 AM"
-    clock2 = "2:20 PM"
-    print(time_to_minutes(clock))
-    print(time_to_minutes(clock2))
-    path = "data/MTSU Classes Dataset.csv"
-    result = load_sections(path)
-    print(len(result))
-    print(result[-1])
-    # Sample of output:
-    # 480
-    #860
-    #52
-    #{'crn': '12077',
-    #  'subject': 'CSCI',
-    #  'course_num': 7400,
-    #  'is_lab': 0,
-    #  'course_name': 'Cloud Computing for Data Analysis',
-    #  'days': ['Tuesday', 'Thursday'],
-    #  'start_time': 880,
-    #  'end_time': 965,
-    #  'building': 'KOM'}
-    path2 = "data/buildings.json"
-    build = load_buildings(path2)
-    print(build["KOM"])
     shifts = load_shifts("data/MTSU Students Work.csv")
-    print(students["1"])
-    print(shifts["1"])
+
+    # set up the builder
+    groups = group_by_crn(sections)
+    courses = sections_by_course(groups)
+
+    # every student: all combinations, then the valid ones
+    for num, student in students.items():
+        schedules = generate_all_schedules(student["courses"], courses)
+        valid = valid_schedules(schedules, groups, shifts.get(num, []))
+        print(f"Student {num}: {len(schedules)} combinations, {len(valid)} valid")
+
+    # features for Student 1's first valid schedule
+    s1 = students["1"]
+    s1_valid = valid_schedules(
+        generate_all_schedules(s1["courses"], courses), groups, shifts.get("1", [])
+    )
+    first = s1_valid[0]
+    meetings = schedule_meetings(first, groups)
+    print(first)
+    print(schedule_features(meetings, buildings, s1["sleep_start"], s1["sleep_end"]))
+
+
