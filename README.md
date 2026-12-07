@@ -1,9 +1,9 @@
 # Schedule Planner Assistant - Independent Idea
 
 ## Team
-- Anand Raju: Planner and Learning
-- John Galeas-Zhuang: Data
-- Nel Quintanilla: Interface and Evaluation
+- Anand Raju: Evaluator and Output
+- John Galeas-Zhuang: Data and Organizer
+- Nel Quintanilla: Planner and Learning
 
 ## Overview
 We plan to build a class schedule planner that is optimized to fit a student’s courses around their daily life; this would include: sleep, work shifts, and other preferences like walking distance between classes etc. 
