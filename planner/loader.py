@@ -78,6 +78,40 @@ def load_buildings(path):
         # turns the file into a dict
         data = json.load(f)
     return data
+
+def load_students(path):
+    """This function will load the students file"""
+    # empty dictionary that will store the students dict
+    students = {}
+    with open(path, encoding="utf-8-sig") as f:
+        reader = csv.DictReader(f)
+        # loop over rows/clean and build new clean dict
+        for row in reader:
+            # build a list fot the courses
+            courses = []
+            for n in range(1,6):
+                subject = row[f"course{n}_subject"]
+                num = row[f"course{n}_num"]
+                if subject == "NA":
+                    continue
+                courses.append(f"{subject} {num}")
+
+            # clean the rows
+            row = strip_dict(row)
+            students[row["student_num"]] = { 
+                       "weights": {"gaps": float(row["gaps"]),
+                                "walk": float(row["walk"]),
+                                "early": float(row["early"]),
+                                "friday": float(row["friday"]),
+                                "sleep_lost": float(row["sleep_lost"])},
+                       "sleep_start": time_to_minutes(row["sleep_start"]),
+                       "sleep_end": time_to_minutes(row["sleep_end"]),
+                       "courses": courses
+                       }
+    return students
+
+
+
     
 
 
@@ -86,7 +120,7 @@ def load_buildings(path):
 
 if __name__ == "__main__":
 
-
+    students = load_students("data/MTSU Students Dataset.csv")
     clock = "8:00 AM"
     clock2 = "2:20 PM"
     print(time_to_minutes(clock))
@@ -112,4 +146,4 @@ if __name__ == "__main__":
     build = load_buildings(path2)
     print(build["KOM"])
 
-    
+    print(students["1"])
