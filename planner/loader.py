@@ -26,6 +26,24 @@ def time_to_minutes(time_string):
     total = hours * 60 + minutes
     return total
 
+def minutes_to_time(minutes):
+    """This function is the opposite of time to minutes making 900 into 3:00 PM"""
+    hours = minutes // 60
+    mins = minutes % 60
+    if hours >= 12:
+        period = "PM"
+    else:
+        period = "AM"
+    if hours > 12:
+        hours -= 12
+    if hours == 0:
+        hours += 12
+    return f"{hours}:{mins:02} {period}"
+
+
+
+
+
 # helper function to clean the dictionary in load_sections
 def strip_dict(d):
     # empty dictionary
@@ -174,3 +192,9 @@ if __name__ == "__main__":
     shifts = load_shifts("data/MTSU Students Work.csv")
     print(students["1"])
     print(shifts["1"])
+
+    print(minutes_to_time(0))      # midnight
+    print(minutes_to_time(550))    # morning, nonzero minutes
+    print(minutes_to_time(720))    # noon
+    print(minutes_to_time(900))    # afternoon
+    print(minutes_to_time(1260))   # evening
