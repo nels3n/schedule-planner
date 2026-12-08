@@ -106,7 +106,7 @@ def plot_student(num,results):
     plt.xlabel("Picks")
     plt.xticks(ticks=[0,5,10,15,20])
     plt.ylabel("Accuracy")
-    plt.ylim(0.5,1)
+    plt.ylim(0.5,1.05)
     plt.savefig(f"results/student_{num}.png")
     plt.close()
     
