@@ -1,5 +1,10 @@
 
 from planner.builder import schedule_meetings,schedule_features
+from planner.scoring import score_schedule
+from planner.learner import predict,update,STARTING_WEIGHTS
+from evaluation.simulation import student_pick
+import random
+import itertools
 
 def student_feature_list(student, valid, groups, buildings):
     """This function will get a schedules meetings with schedule_meetings, features with schedule features,
@@ -10,6 +15,34 @@ def student_feature_list(student, valid, groups, buildings):
         features = schedule_features(meetings,buildings,student["sleep_start"],student["sleep_end"])
         feature_list.append(features)
     return feature_list
+
+def make_real_pairs(feature_list, weights):
+    """This function will return all the usable pairs, shuffled, and returns every non tied pair of the student's real schedules with the student's pick for each """
+    possible_pairs = list(itertools.combinations(feature_list,2))
+    random.shuffle(possible_pairs)
+    pairs = []
+    # tuple of two feature dictionaries so unpack
+    for a,b in possible_pairs:
+        a_score = score_schedule(a,weights)
+        b_score = score_schedule(b,weights)
+        # if tie skip
+        if a_score == b_score:
+            continue
+        answer = student_pick(a,b,weights)
+        pairs.append({"a": a, "b": b, "answer": answer})
+    return pairs
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -36,3 +69,7 @@ if __name__ == "__main__":
 
     print(len(features))
     print(features[0])
+
+    pairs = make_real_pairs(features, student["weights"])
+    print(len(pairs))
+    print(pairs[0])
