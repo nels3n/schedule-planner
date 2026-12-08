@@ -5,6 +5,7 @@ from planner.learner import predict,update,STARTING_WEIGHTS
 from evaluation.simulation import student_pick
 from evaluation.experiment import accuracy
 import random
+import matplotlib.pyplot as plt
 import itertools
 
 def student_feature_list(student, valid, groups, buildings):
@@ -90,7 +91,24 @@ def run_all_experiments(students, shifts, groups, courses, buildings, learning_r
             results[lr][num] = {"learner": average_runs(learner_runs), "baseline": average_runs(baseline_runs)}
     return results
 
-
+def plot_student(num,results):
+    """
+    This function creates a dot plot of each student
+    """
+    plt.figure()
+    plt.title(f"{num}: Learner vs. Baseline")
+    baseline = results[1.0][num]["baseline"]
+    for lr in results:
+        learner = results[lr][num]["learner"]
+        plt.plot(range(len(learner)),learner, label=f"Learner (LR {lr})")
+    plt.plot(range(len(baseline)),baseline, label="Baseline Accuracy")
+    plt.legend()
+    plt.xlabel("Picks")
+    plt.xticks(ticks=[0,5,10,15,20])
+    plt.ylabel("Accuracy")
+    plt.ylim(0.5,1)
+    plt.savefig(f"results/student_{num}.png")
+    plt.close()
     
 
 
@@ -142,22 +160,7 @@ if __name__ == "__main__":
             learner = results[lr][num]["learner"]
             baseline = results[lr][num]["baseline"]
             print(f"Student {num}: learner {learner[0]:.1%} -> {learner[-1]:.1%}, baseline {baseline[-1]:.1%}")
+    
+    for num in results[1.0]:
+        plot_student(num, results)
  
-# --- Learning rate 0.1 ---
-# Student 1: learner 100.0% -> 100.0%, baseline 100.0%
-# Student 2: learner 58.0% -> 58.2%, baseline 58.0%
-# Student 3: learner 96.7% -> 96.7%, baseline 96.7%
-# Student 4: learner 75.0% -> 72.8%, baseline 75.0%
-# Student 5: learner 100.0% -> 100.0%, baseline 100.0%
-# --- Learning rate 0.5 ---
-# Student 1: learner 100.0% -> 100.0%, baseline 100.0%
-# Student 2: learner 58.0% -> 66.0%, baseline 58.0%
-# Student 3: learner 96.7% -> 96.7%, baseline 96.7%
-# Student 4: learner 75.0% -> 81.5%, baseline 75.0%
-# Student 5: learner 100.0% -> 100.0%, baseline 100.0%
-# --- Learning rate 1.0 ---
-# Student 1: learner 100.0% -> 100.0%, baseline 100.0%
-# Student 2: learner 58.0% -> 76.4%, baseline 58.0%
-# Student 3: learner 96.7% -> 96.7%, baseline 96.7%
-# Student 4: learner 75.0% -> 91.8%, baseline 75.0%
-# Student 5: learner 100.0% -> 100.0%, baseline 100.0%
