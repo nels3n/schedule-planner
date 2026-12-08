@@ -6,10 +6,10 @@ from planner.scoring import scale_features, MAX_VALUES, score_schedule
 # 0 = doesn't care, 5 = I HATE THIS!
 
 STUDENTS = {
-    "dislikes_early": {"gaps": 0,"walk": 3, "early": 5, "friday": 2, "sleep": 7},
-    "dislikes_gaps": {"gaps": 5,"walk": 1, "early": 0, "friday": 1,"sleep": 7},
-    "dislikes_walking_fridays": {"gaps": 2,"walk": 4, "early": 1, "friday": 5,"sleep": 6},
-    "dislikes_low_sleep":{"gaps":3,"walk": 3, "early":0,"friday": 1,"sleep": 8}
+    "dislikes_early": {"gaps": 0,"walk": 3, "early": 5, "friday": 2, "sleep_lost": 2},
+    "dislikes_gaps": {"gaps": 5,"walk": 1, "early": 0, "friday": 1,"sleep_lost": 2},
+    "dislikes_walking_fridays": {"gaps": 2,"walk": 4, "early": 1, "friday": 5,"sleep_lost": 1},
+    "dislikes_low_sleep":{"gaps":3,"walk": 3, "early":0,"friday": 1,"sleep_lost": 5}
 
 }
 
@@ -22,7 +22,7 @@ def random_schedule():
     # walk = realistic distance in minutes to walk to a class
     # early = yes or no to a early class
     # friday = having a class on friday - yes or no 
-    schedule = {"gaps": random.randint(0,MAX_VALUES["gaps"]), "walk": random.randint(1,MAX_VALUES["walk"]), "early": random.randint(0,MAX_VALUES["early"]), "friday": random.randint(0,MAX_VALUES["friday"])}
+    schedule = {"gaps": random.randint(0,MAX_VALUES["gaps"]), "walk": random.randint(1,MAX_VALUES["walk"]), "early": random.randint(0,MAX_VALUES["early"]), "friday": random.randint(0,MAX_VALUES["friday"]), "sleep_lost": random.randint(0,MAX_VALUES["sleep_lost"])}
     
     return schedule
 
