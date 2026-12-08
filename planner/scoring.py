@@ -1,7 +1,7 @@
 """
-MAX_VALUES: the max for each feature (gaps 4, walk 15, early 1, friday 1)
+MAX_VALUES: the max for each feature (gaps: 10 hours/week - scaled to 1, walk: 60 minutes/week - longest walk from our data is 8-10 mintues so twice a day 3 times a week is long, early: 1 (yes), friday: 1(yes), sleep_lost - nobody want to lose 10 hours of sleep - has to be a negative or it will raise the score and planner will judge good sleep as bad)
 """
-MAX_VALUES = {"gaps": 4,"walk": 15, "early": 1, "friday": 1}
+MAX_VALUES = {"gaps": 10,"walk": 60, "early": 1, "friday": 1, "sleep_lost": 10}
 
 def scale_features(schedule):
     """
@@ -13,7 +13,7 @@ def scale_features(schedule):
     # loop through the keys of the schedule
     for key in schedule:
         # variable to hold schedule keys divided by their max values to scale
-        scaled = schedule[key]/MAX_VALUES[key] 
+        scaled = min(schedule[key]/MAX_VALUES[key],1)
         # add to dictionary
         scaled_values[key] = scaled
 

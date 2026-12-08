@@ -2,7 +2,7 @@ from planner.scoring import score_schedule,scale_features
 
 
 # Planner does not know anything about the student - 3 acts as indifference
-STARTING_WEIGHTS = {"gaps": 3, "walk": 3, "early": 3, "friday": 3}
+STARTING_WEIGHTS = {"gaps": 3, "walk": 3, "early": 3, "friday": 3,"sleep_lost": 3}
 # constant learning rate we chose
 LEARNING_RATE = 0.5 
 
@@ -20,7 +20,7 @@ def predict(schedule_a,schedule_b,weights):
     else:
         return "B"
 
-def update(schedule_a,schedule_b,weights,answer):
+def update(schedule_a,schedule_b,weights,answer,learning_rate=LEARNING_RATE):
     """
     This function will adjust the weights when the planner is wrong by our learning rate 0.5
     """
@@ -38,7 +38,7 @@ def update(schedule_a,schedule_b,weights,answer):
     # for each weight here - figure out the new value
     for key in weights:
         difference = scaled_rejected[key] - scaled_picked[key]
-        new_weight = weights[key] + LEARNING_RATE * difference
+        new_weight = weights[key] + learning_rate * difference
         # add to dictionary
         new_weights[key] = new_weight
 
@@ -71,5 +71,4 @@ if __name__ == "__main__":
 # planner thinks 4 hours of gaps in test D are worse so it picks C - this is the fix, the learning aspect (need to put in report)
 # whereas 'dislikes_early' student picks D because 
 # they would rather wait around than have an 8am
-
 

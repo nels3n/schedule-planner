@@ -80,7 +80,7 @@ def load_buildings(path):
     return data
 
 def load_students(path):
-    """This function will load the students file"""
+    """This function will load the students file """
     # empty dictionary that will store the students dict
     students = {}
     with open(path, encoding="utf-8-sig") as f:
@@ -109,6 +109,32 @@ def load_students(path):
                        "courses": courses
                        }
     return students
+
+def load_shifts(path):
+    """This function will load the students work shifts"""
+    shifts = {}
+    with open(path, encoding="utf-8-sig") as f:
+        reader = csv.DictReader(f)
+        for row in reader:
+            row = strip_dict(row)
+            shift = {
+            "days":strip_list(row["days"].split(",")),
+            "start_time": time_to_minutes(row["start_time"]),
+            "end_time": time_to_minutes(row["end_time"])
+            }
+            student = row["student_num"]
+            if student not in shifts:
+                shifts[student] = []
+            shifts[student].append(shift)
+    return shifts
+
+
+
+
+
+
+
+
 
 
 
@@ -145,5 +171,6 @@ if __name__ == "__main__":
     path2 = "data/buildings.json"
     build = load_buildings(path2)
     print(build["KOM"])
-
+    shifts = load_shifts("data/MTSU Students Work.csv")
     print(students["1"])
+    print(shifts["1"])

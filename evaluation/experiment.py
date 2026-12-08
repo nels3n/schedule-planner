@@ -7,7 +7,7 @@ import matplotlib.pyplot as plt
 NUM_TEST = 200
 # we initally said 5-10 test pairs but need to advocate for leveling off 20-30 might be more realistic - what learner learns from - check output
 NUM_TRAIN = 20
-
+ 
 def accuracy(pairs,weights):
     """
     This function is given a list of pairs and a set of weights, it will return
@@ -54,7 +54,7 @@ def run_experiment(student_weights):
 
 def plot_results(name,learner,baseline):
     """
-    This function creates a line plot of each student
+    This function creates a dot plot of each student
     """
     plt.figure()
     plt.title(f"{name}: Learner vs. Baseline")
@@ -74,7 +74,9 @@ def plot_results(name,learner,baseline):
         
 if __name__ == "__main__":
     import random
-    random.seed(42)
+    print(random.seed(42))
+    
+    
     # 100 test pairs
     test_pairs = make_pairs(STUDENTS['dislikes_early'],100)
     print(f"Students' weights: {accuracy(test_pairs,STUDENTS['dislikes_early'])}")

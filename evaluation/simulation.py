@@ -1,15 +1,16 @@
 import random
 from planner.scoring import scale_features, MAX_VALUES, score_schedule
 
-
 # create 3 fake students
 # 0-5 scale determines how much this student dislikes this feature
 # 0 = doesn't care, 5 = I HATE THIS!
 
 STUDENTS = {
-    "dislikes_early": {"gaps": 0,"walk": 3, "early": 5, "friday": 2},
-    "dislikes_gaps": {"gaps": 5,"walk": 1, "early": 0, "friday": 1},
-    "dislikes_walking_fridays": {"gaps": 2,"walk": 4, "early": 1, "friday": 5}
+    "dislikes_early": {"gaps": 0,"walk": 3, "early": 5, "friday": 2, "sleep": 7},
+    "dislikes_gaps": {"gaps": 5,"walk": 1, "early": 0, "friday": 1,"sleep": 7},
+    "dislikes_walking_fridays": {"gaps": 2,"walk": 4, "early": 1, "friday": 5,"sleep": 6},
+    "dislikes_low_sleep":{"gaps":3,"walk": 3, "early":0,"friday": 1,"sleep": 8}
+
 }
 
 def random_schedule():
@@ -41,7 +42,7 @@ def student_pick(schedule_a,schedule_b, weights):
 def make_pairs(weights,num_pairs):
     """
     This function will generate random schedule pairs (A and B), filter out ties,
-    Record the correct anser for each pair (one the student picks) and return the full list (num_pairs)
+    Record the correct answer for each pair (one the student picks) and return the full list (num_pairs)
     """
     # empty list to hold the pairs
     pairs = []
@@ -71,6 +72,7 @@ if __name__ == "__main__":
     schedule_b = random_schedule()
     print(f"Random schedule features for A: {schedule_a}")
     print(f"Random schedule features for B: {schedule_b}")
+
     print(f"Features scaled (0-1) for A: {scale_features(schedule_a)}")
     print(f"Features scaled (0-1) for B: {scale_features(schedule_b)}")
     print(f"Score A: {score_schedule(schedule_a,STUDENTS['dislikes_early'])}")
