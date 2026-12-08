@@ -1,7 +1,8 @@
 
-from planner.builder import schedule_meetings,schedule_features
+from planner.builder import group_by_crn, sections_by_course, generate_all_schedules, valid_schedules,schedule_meetings,schedule_features
 from planner.scoring import score_schedule
 from planner.learner import predict,update,STARTING_WEIGHTS
+from planner.loader import load_sections, load_buildings, load_students, load_shifts
 from evaluation.simulation import student_pick
 from evaluation.experiment import accuracy
 import random
@@ -125,8 +126,6 @@ def plot_student(num,results):
 
 
 if __name__ == "__main__":
-    from planner.loader import load_sections, load_buildings, load_students, load_shifts
-    from planner.builder import group_by_crn, sections_by_course, generate_all_schedules, valid_schedules
 
     # load the data
     sections = load_sections("data/MTSU Classes Dataset.csv")
