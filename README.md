@@ -40,6 +40,9 @@ python3 -m evaluation.real_experiment
 ```
 Runs the same experiment without profiles. Prints a short summary for each student grouped by learning rate and saves the same plots to `results/`.
 
+## How we measure improvement
+We compare the planner against a baseline that does not learn, using the prediction accuracy as our number to be tracked over test pairs. For each student we make pairs from their valid schedules. The first 20 pairs are used for training and the next 200 are test pairs that are never used for learning, so the planner cannot memorize. After each training pick, we measure prediction accuracy on the test pairs. We test learning rates 0.1, 0.5, and 1.0, and average every result over 5 random seeds.
+
 ## Results
 The plots are saved in the `results/` folder, one per student:
 `student_1.png` through `student_5.png`.
@@ -49,9 +52,6 @@ Each plot shows prediction accuracy on 200 held-out test pairs (y-axis) after ea
 **Main finding:** Learning rate 1.0 worked best. For Student 2 it raised accuracy from 58.0% to 76.4%, and for Student 4 from 75.0% to 91.8%. Learning rate 0.1 was too small to help, and slightly hurt Student 4.
 
 **Flat lines:** Students 1, 3, and 5 show all lines stacked on top of each other because the learner never got a pair wrong for those students. The learner needs a wrong pair to update its weights. Student 5 is a control. Equal dislikes rank schedules the same way as the planner's equal starting weights, so it is already correct.
-
-## How we measure improvement
-We compare the planner against a baseline that does not learn, using the prediction accuracy as our number to be tracked over test pairs. For each student we make pairs from their valid schedules. The first 20 pairs are used for training and the next 200 are test pairs that are never used for learning, so the planner cannot memorize. After each training pick, we measure prediction accuracy on the test pairs. We test learning rates 0.1, 0.5, and 1.0, and average every result over 5 random seeds.
 
 ## Data sources
 - Class sections: Spring 2027 sections from PipelineMT class search, collected November 19. Includes CSCI plus courses in ENGL, MATH, COMM, CHEM, ect. so classes span multiple buildings.
