@@ -18,6 +18,8 @@ from planner.visualization import compare_schedules, show_schedule
 from planner.scoring import score_schedule, scale_features
 from planner.learner import STARTING_WEIGHTS, predict, update
 
+
+"""Getting input from user, specifically courses"""
 def intro(available_courses):
     print("=== SCHEDULE PLANNER ASSISTANT ===")
     print()
