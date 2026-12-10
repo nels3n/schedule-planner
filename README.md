@@ -40,6 +40,12 @@ python3 -m evaluation.real_experiment
 ```
 Runs the same experiment without profiles. Prints a short summary for each student grouped by learning rate and saves the same plots to `results/`.
 
+**Interactive planner:**
+```
+python3 -m planner.main2
+```
+Runs the interactive planner located in planner/main2.py. The student enters their courses and preferred sleep schedule, compares two schedules displayed side by side, and enters their choice after closing the plot. The planner recommends a personalized schedule after up to 10 comparisons.
+
 ## How we measure improvement
 We compare the planner against a baseline that does not learn, using the prediction accuracy as our number to be tracked over test pairs. For each student we make pairs from their valid schedules. The first 20 pairs are used for training and the next 200 are test pairs that are never used for learning, so the planner cannot memorize. After each training pick, we measure prediction accuracy on the test pairs. We test learning rates 0.1, 0.5, and 1.0, and average every result over 5 random seeds.
 
